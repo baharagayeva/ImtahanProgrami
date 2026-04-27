@@ -1,0 +1,36 @@
+@model ImtahanProgrami.Models.Imtahan
+
+<h2>Yeni imtahan</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Dərs</label>
+        <select asp-for="DersKodu" asp-items="ViewBag.Dersler" class="form-control">
+            <option value="">Dərs seçin</option>
+        </select>
+        <span asp-validation-for="DersKodu" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Şagird</label>
+        <select asp-for="SagirdNomresi" asp-items="ViewBag.Sagirdler" class="form-control">
+            <option value="">Şagird seçin</option>
+        </select>
+        <span asp-validation-for="SagirdNomresi" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>İmtahan tarixi</label>
+        <input asp-for="ImtahanTarixi" type="date" class="form-control" />
+        <span asp-validation-for="ImtahanTarixi" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Qiyməti</label>
+        <input asp-for="Qiymet" class="form-control" />
+        <span asp-validation-for="Qiymet" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Yadda saxla</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>

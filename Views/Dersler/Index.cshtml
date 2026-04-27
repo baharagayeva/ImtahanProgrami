@@ -1,0 +1,34 @@
+@model IEnumerable<ImtahanProgrami.Models.Ders>
+
+<h2>Dərslər</h2>
+
+<a asp-action="Create" class="btn btn-primary">Yeni dərs əlavə et</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+    <tr>
+        <th>Dərsin kodu</th>
+        <th>Dərsin adı</th>
+        <th>Sinifi</th>
+        <th>Müəllim adı</th>
+        <th>Müəllim soyadı</th>
+        <th>Əməliyyatlar</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.DersKodu</td>
+            <td>@item.DersAdi</td>
+            <td>@item.Sinif</td>
+            <td>@item.MuellimAdi</td>
+            <td>@item.MuellimSoyadi</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.DersKodu">Redaktə</a> |
+                <a asp-action="Delete" asp-route-id="@item.DersKodu">Sil</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

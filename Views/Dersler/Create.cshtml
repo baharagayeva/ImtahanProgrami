@@ -1,0 +1,38 @@
+@model ImtahanProgrami.Models.Ders
+
+<h2>Yeni dərs</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Dərsin kodu</label>
+        <input asp-for="DersKodu" class="form-control" maxlength="3" />
+        <span asp-validation-for="DersKodu" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Dərsin adı</label>
+        <input asp-for="DersAdi" class="form-control" />
+        <span asp-validation-for="DersAdi" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Sinifi</label>
+        <input asp-for="Sinif" class="form-control" />
+        <span asp-validation-for="Sinif" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Müəllim adı</label>
+        <input asp-for="MuellimAdi" class="form-control" />
+        <span asp-validation-for="MuellimAdi" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Müəllim soyadı</label>
+        <input asp-for="MuellimSoyadi" class="form-control" />
+        <span asp-validation-for="MuellimSoyadi" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Yadda saxla</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>

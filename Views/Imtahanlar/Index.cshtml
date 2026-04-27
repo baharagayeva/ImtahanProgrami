@@ -1,0 +1,32 @@
+@model IEnumerable<ImtahanProgrami.Models.Imtahan>
+
+<h2>İmtahanlar</h2>
+
+<a asp-action="Create" class="btn btn-primary">Yeni imtahan əlavə et</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+    <tr>
+        <th>Dərs</th>
+        <th>Şagird</th>
+        <th>İmtahan tarixi</th>
+        <th>Qiyməti</th>
+        <th>Əməliyyatlar</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Ders?.DersAdi</td>
+            <td>@item.Sagird?.Ad @item.Sagird?.Soyad</td>
+            <td>@item.ImtahanTarixi.ToString("dd.MM.yyyy")</td>
+            <td>@item.Qiymet</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Redaktə</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Sil</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

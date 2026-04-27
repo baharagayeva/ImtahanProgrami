@@ -1,0 +1,30 @@
+@model ImtahanProgrami.Models.Imtahan
+
+<h2>İmtahanı sil</h2>
+
+<p>Bu imtahan məlumatını silmək istədiyinizə əminsiniz?</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Dərs</th>
+        <td>@Model.Ders?.DersAdi</td>
+    </tr>
+    <tr>
+        <th>Şagird</th>
+        <td>@Model.Sagird?.Ad @Model.Sagird?.Soyad</td>
+    </tr>
+    <tr>
+        <th>Tarix</th>
+        <td>@Model.ImtahanTarixi.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Qiymət</th>
+        <td>@Model.Qiymet</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>

@@ -1,0 +1,33 @@
+@model ImtahanProgrami.Models.Sagird
+
+<h2>Şagirdi redaktə et</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Nomre" />
+
+    <div class="mb-3">
+        <label>Nömrəsi</label>
+        <input asp-for="Nomre" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Adı</label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Soyadı</label>
+        <input asp-for="Soyad" class="form-control" />
+        <span asp-validation-for="Soyad" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Sinifi</label>
+        <input asp-for="Sinif" class="form-control" />
+        <span asp-validation-for="Sinif" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Yenilə</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>

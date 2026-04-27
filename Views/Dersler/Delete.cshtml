@@ -1,0 +1,22 @@
+@model ImtahanProgrami.Models.Ders
+
+<h2>Dərsi sil</h2>
+
+<p>Bu dərsi silmək istədiyinizə əminsiniz?</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Dərsin kodu</th>
+        <td>@Model.DersKodu</td>
+    </tr>
+    <tr>
+        <th>Dərsin adı</th>
+        <td>@Model.DersAdi</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.DersKodu" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>
